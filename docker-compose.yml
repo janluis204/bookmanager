@@ -1,4 +1,4 @@
-﻿services:
+services:
   app:
     build: .
     container_name: bookmanager_app
@@ -36,6 +36,9 @@
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./database/ventas.sql:/docker-entrypoint-initdb.d/03-ventas.sql:ro
 
   phpmyadmin:
     image: phpmyadmin:latest
