@@ -1,0 +1,20 @@
+# =====================================================================
+# BookManager · Protección opcional con autenticación básica
+#
+# 1. Genera el hash de la contraseña:
+#    docker exec bookmanager_app php -r "echo password_hash('TU_CLAVE', PASSWORD_DEFAULT), PHP_EOL;"
+# 2. Crea en htdocs un archivo .htpasswd con una línea:
+#    admin:$2y$10$...hash...
+# 3. Copia las directivas de abajo al final de .htaccess y ajusta la ruta
+#    absoluta de AuthUserFile que muestra el panel de InfinityFree.
+# 4. Verifica que .htpasswd no sea accesible por HTTP.
+# =====================================================================
+
+AuthType Basic
+AuthName "BookManager - Acceso restringido"
+AuthUserFile /RUTA/ABSOLUTA/DE/TU/CUENTA/htdocs/.htpasswd
+Require valid-user
+
+<FilesMatch "^\.htpasswd$">
+    Require all denied
+</FilesMatch>

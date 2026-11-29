@@ -1,0 +1,21 @@
+[PASS] Conexi├│n PDO reutilizable
+[PASS] Datos iniciales de editoriales disponibles
+[PASS] Validador: campos obligatorios
+[PASS] Validador: correo y tel├®fono inv├ílidos
+[PASS] Validador: precio con coma y stock negativo
+[PASS] Validador: longitud m├íxima
+[PASS] Helper e() escapa XSS
+[PASS] Tienda: crear y buscar
+[PASS] Tienda: actualizar
+[PASS] Tienda: eliminar
+[PASS] T├¡tulo: crear, consultar y actualizar
+[PASS] B├║squeda resistente a inyecci├│n SQL
+[PASS] Agregados del panel
+[PASS] Rollback de pruebas
+[PASS] Los datos originales no se modificaron
+
+----------------------------------------
+Pruebas superadas: 15
+Pruebas fallidas:  0
+----------------------------------------
+Resultado: TODAS LAS PRUEBAS PASARON

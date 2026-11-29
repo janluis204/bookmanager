@@ -1,0 +1,21 @@
+# Dependencias y entorno
+.env
+.env.*
+!.env.example
+vendor/
+node_modules/
+
+# Registros y temporales
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Editores
+.idea/
+.vscode/
+*.swp
+
+# Archivos locales de Docker
+docker-compose.override.yml

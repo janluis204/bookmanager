@@ -1,0 +1,26 @@
+[PASS] Dashboard responde 200 con contenido
+[PASS] Cabeceras de seguridad presentes
+[PASS] Listados principales responden 200
+[PASS] Selector de editoriales se genera desde la base de datos
+[PASS] Crear tienda con CSRF v├ílido
+[PASS] Editar tienda
+[PASS] Validaci├│n de tienda inv├ílida devuelve 422
+[PASS] POST sin token CSRF devuelve 403
+[PASS] B├║squeda no vulnerable a inyecci├│n SQL
+[PASS] El nombre con XSS se muestra escapado
+[PASS] Crear t├¡tulo y actualizar stock
+[PASS] Validaci├│n de editorial inexistente devuelve 422
+[PASS] Eliminar t├¡tulo
+[PASS] Eliminar tienda de prueba
+[PASS] Registro inexistente devuelve 404
+[PASS] Eliminaci├│n por GET devuelve 405
+[PASS] Archivos internos bloqueados por Apache
+[PASS] Recursos est├íticos disponibles
+[PASS] Filtros y paginaci├│n de t├¡tulos
+[PASS] Limpieza de datos de prueba
+
+----------------------------------------
+Pruebas HTTP superadas: 20
+Pruebas HTTP fallidas:  0
+----------------------------------------
+Resultado: TODAS LAS PRUEBAS HTTP PASARON

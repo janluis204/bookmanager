@@ -1,0 +1,53 @@
+﻿services:
+  app:
+    build: .
+    container_name: bookmanager_app
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+
+    environment:
+      APP_NAME: BookManager
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8080
+      APP_TIMEZONE: America/Lima
+      APP_CURRENCY: S/
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: dblibreria
+      DB_USER: bookmanager
+      DB_PASS: bookmanager123
+
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: bookmanager_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_bookmanager
+      MYSQL_DATABASE: dblibreria
+      MYSQL_USER: bookmanager
+      MYSQL_PASSWORD: bookmanager123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: bookmanager_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    depends_on:
+      - db
+
+volumes:
+  mysql_data:
